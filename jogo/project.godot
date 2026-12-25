@@ -1,0 +1,29 @@
+config_version=5
+
+[application]
+
+config/name="Velório de Domingo"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.055, 0.2, 0.165, 1)
+boot_splash/show_image=false
+run/low_processor_mode=true
+
+[display]
+
+window/size/viewport_width=1100
+window/size/viewport_height=680
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[gui]
+
+theme/custom_font="res://fontes/bitter.woff2"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+environment/defaults/default_clear_color=Color(0.055, 0.2, 0.165, 1)

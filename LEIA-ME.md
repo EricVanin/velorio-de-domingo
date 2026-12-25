@@ -1,0 +1,35 @@
+# Velório de Domingo
+
+Jogo de cartas de humor pesado para 3 a 10 pessoas, no navegador (PC e celular).
+
+- `jogo/`: cliente em Godot 4.8
+- `servidor/`: salas e regras em Node, e também entrega o jogo pronto (`servidor/public`)
+- `servidor/baralho.json`: cartas que vêm com o jogo
+
+## Rodar no PC
+
+    cd servidor
+    npm ci
+    npm start
+
+Abre http://localhost:3000. Para testar sozinho, cria uma sala e completa com robôs:
+
+    node ferramentas/robos.js CODIGO 3
+
+Testes: `npm test`.
+
+## Depois de mexer no Godot
+
+Exporta de novo (preset "Web"), que grava em `servidor/public`:
+
+    godot --headless --path jogo --export-release Web
+
+## Publicar no Coolify
+
+1. Sobe esta pasta para um repositório Git. `servidor/public` precisa ir junto, porque o Docker não exporta o Godot.
+2. No Coolify: novo recurso, a partir do repositório, Build Pack **Dockerfile**.
+3. Porta exposta: **3000**. Verificação de saúde: `/saude`.
+4. Põe um domínio com **https://**. O WebSocket usa o mesmo domínio, em `/ws`.
+5. Mantém **uma réplica só**: as salas ficam na memória do servidor. Um novo deploy encerra as partidas em andamento.
+
+Não há banco de dados. As cartas de cada pessoa ficam guardadas no navegador dela.
